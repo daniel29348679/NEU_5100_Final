@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Crypto Paper Trading{% endblock %}</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body>
+<header>
+    <div class="container header">
+        <h1><a href="/">Paper Crypto</a></h1>
+        <nav>
+            {% if request.session.get('user_id') %}
+                <a href="/markets">Markets</a>
+                <a href="/portfolio">Portfolio</a>
+                <a href="/history">History</a>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+<footer>
+    <div class="container">
+        <p class="disclaimer">
+            This is a paper trading simulator for educational purposes only. No real funds or orders.
+        </p>
+    </div>
+</footer>
+</body>
+</html>
+

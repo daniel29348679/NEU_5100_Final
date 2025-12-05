@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Trade History - Crypto Paper Trading{% endblock %}
+{% block content %}
+<h2>Trade History</h2>
+{% if trades %}
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Time</th>
+            <th>Symbol</th>
+            <th>Side</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Quote Total</th>
+            <th>Fee</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for t in trades %}
+            <tr>
+                <td>{{ t.executed_at }}</td>
+                <td>{{ t.symbol }}</td>
+                <td>{{ t.side.value }}</td>
+                <td>{{ '%.6f'|format(t.base_qty) }}</td>
+                <td>{{ '%.2f'|format(t.price) }}</td>
+                <td>{{ '%.2f'|format(t.quote_total) }}</td>
+                <td>{{ '%.2f'|format(t.fee) }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No trades yet.</p>
+{% endif %}
+{% endblock %}
+

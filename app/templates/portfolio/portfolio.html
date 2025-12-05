@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Portfolio - Crypto Paper Trading{% endblock %}
+{% block content %}
+<h2>Portfolio</h2>
+{% if use_mock %}
+    <div class="alert alert-warning">
+        Live quote provider unavailable. Prices may be mock.
+    </div>
+{% endif %}
+<p>Cash balance: <strong>{{ '%.2f'|format(portfolio.cash) }} USDT</strong></p>
+<p>Total account value: <strong>{{ '%.2f'|format(portfolio.total_value) }} USDT</strong></p>
+<p>Unrealized PnL: <strong>{{ '%.2f'|format(portfolio.pnl.unrealized) }} USDT</strong></p>
+
+<h3>Holdings</h3>
+{% if portfolio.holdings %}
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Symbol</th>
+            <th>Quantity</th>
+            <th>Avg Cost</th>
+            <th>Price</th>
+            <th>Market Value</th>
+            <th>Unrealized PnL</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for h in portfolio.holdings %}
+            <tr>
+                <td>{{ h.symbol }}</td>
+                <td>{{ '%.6f'|format(h.quantity) }}</td>
+                <td>{{ '%.2f'|format(h.avg_cost) }}</td>
+                <td>{{ '%.2f'|format(h.price) }}</td>
+                <td>{{ '%.2f'|format(h.market_value) }}</td>
+                <td>{{ '%.2f'|format(h.unrealized_pnl) }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No holdings yet. Place a trade to get started.</p>
+{% endif %}
+
+<h3>Settings</h3>
+<form method="post" action="/settings/reset" onsubmit="return confirm('Reset your paper account to initial balance?');">
+    <button type="submit" class="btn-danger">Reset Account</button>
+</form>
+{% endblock %}
+

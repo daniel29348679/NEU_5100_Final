@@ -1,0 +1,23 @@
+{% if use_mock %}
+    <tr>
+        <td colspan="3">
+            <div class="alert alert-warning">
+                Live quote provider unavailable. Showing mock prices.
+            </div>
+        </td>
+    </tr>
+{% endif %}
+{% for symbol in symbols %}
+    {% set quote = quotes.get(symbol) %}
+    <tr>
+        <td>{{ symbol }}</td>
+        <td>
+            {% if quote %}
+                {{ '%.2f'|format(quote.price) }}
+            {% else %}
+                -
+            {% endif %}
+        </td>
+        <td><a class="btn-small" href="/symbol/{{ symbol }}">View</a></td>
+    </tr>
+{% endfor %}

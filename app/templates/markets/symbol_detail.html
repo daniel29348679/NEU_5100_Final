@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ symbol }} - Crypto Paper Trading{% endblock %}
+{% block content %}
+<h2>{{ symbol }} Market</h2>
+{% if use_mock %}
+    <div class="alert alert-warning">
+        Live quote provider unavailable. Using mock prices.
+    </div>
+{% endif %}
+{% if quote %}
+    <p>Current price: <strong>{{ '%.2f'|format(quote.price) }} USDT</strong> (source: {{ quote.source }})</p>
+{% else %}
+    <p>No price available.</p>
+{% endif %}
+
+{% if error %}
+    <div class="alert alert-error">{{ error }}</div>
+{% endif %}
+{% if success %}
+    <div class="alert alert-success">{{ success }}</div>
+{% endif %}
+
+<div class="grid">
+    <div>
+        <h3>Market Buy</h3>
+        <form method="post" action="/symbol/{{ symbol }}/buy" class="form">
+            <label>Amount (USDT)
+                <input type="number" name="quote_amount" min="1" step="0.01" required>
+            </label>
+            <button type="submit" class="btn">Buy {{ symbol }}</button>
+        </form>
+    </div>
+    <div>
+        <h3>Market Sell</h3>
+        <form method="post" action="/symbol/{{ symbol }}/sell" class="form">
+            <label>Quantity ({{ symbol }})
+                <input type="number" name="base_qty" min="0.000001" step="0.000001" required>
+            </label>
+            <button type="submit" class="btn-secondary">Sell {{ symbol }}</button>
+        </form>
+    </div>
+</div>
+
+<h3>Last 24h Prices</h3>
+{% if samples %}
+    <div class="chart">
+        {% for s in samples %}
+            {% set height = 20 + (s.price / samples[-1].price * 40) %}
+            <div class="bar" style="height: {{ height }}px" title="{{ s.ts }}: {{ '%.2f'|format(s.price) }}"></div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No samples yet. Prices are being recorded every minute.</p>
+{% endif %}
+{% endblock %}
+
